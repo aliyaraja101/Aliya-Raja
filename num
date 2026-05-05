@@ -1,0 +1,58 @@
+import tkinter as tk
+import random
+
+# Generate random number
+secret_number = random.randint(1, 100)
+attempts = 0
+
+def check_guess():
+    global attempts
+    try:
+
+
+          
+        guess = int(entry.get())
+        attempts += 1
+
+        if guess < secret_number:
+            result_label.config(text="Too Low! Try again.")
+        elif guess > secret_number:
+            result_label.config(text="Too High! Try again.")
+        else:
+            result_label.config(text=f"🎉 Correct! You guessed in {attempts} tries.")
+    except ValueError:
+        result_label.config(text="Please enter a valid number!")
+
+def reset_game():
+    global secret_number, attempts
+    secret_number = random.randint(1, 100)
+    attempts = 0
+    result_label.config(text="Game Reset! Start guessing...")
+    entry.delete(0, tk.END)
+
+# Create window
+root = tk.Tk()
+root.title("Number Guessing Game")
+root.geometry("350x250")
+
+# Title
+title = tk.Label(root, text="Guess the Number (1-100)", font=("Arial", 14))
+title.pack(pady=10)
+
+# Entry box
+entry = tk.Entry(root, font=("Arial", 12))
+entry.pack(pady=5)
+
+# Buttons
+guess_btn = tk.Button(root, text="Guess", command=check_guess)
+guess_btn.pack(pady=5)
+
+reset_btn = tk.Button(root, text="Reset Game", command=reset_game)
+reset_btn.pack(pady=5)
+
+# Result display
+result_label = tk.Label(root, text="", font=("Arial", 12))
+result_label.pack(pady=10)
+
+# Run app
+root.mainloop()

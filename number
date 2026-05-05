@@ -1,0 +1,83 @@
+import tkinter as tk
+import random
+
+# Game settings
+MAX_ATTEMPTS = 5
+
+class GuessGame:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Number Guessing Game")
+
+        self.score = 0
+        self.reset_game()
+
+        # UI Elements
+        self.label = tk.Label(root, text="Guess a number between 1 and 100")
+        self.label.pack(pady=10)
+
+        self.entry = tk.Entry(root)
+        self.entry.pack(pady=5)
+
+        self.result = tk.Label(root, text="")
+        self.result.pack(pady=5)
+
+        self.attempts_label = tk.Label(root, text="")
+        self.attempts_label.pack()
+
+        self.score_label = tk.Label(root, text="Score: 0")
+        self.score_label.pack()
+
+        self.guess_btn = tk.Button(root, text="Guess", command=self.check_guess)
+        self.guess_btn.pack(pady=5)
+
+        self.replay_btn = tk.Button(root, text="Reset", command=self.reset_game)
+        self.replay_btn.pack(pady=5)
+
+        self.update_labels()
+
+    def reset_game(self):
+        self.number = random.randint(1, 100)
+        self.attempts = MAX_ATTEMPTS
+        if hasattr(self, "result"):
+            self.result.config(text="")
+        if hasattr(self, "entry"):
+            self.entry.delete(0, tk.END)
+        self.update_labels()
+
+    def update_labels(self):
+        if hasattr(self, "attempts_label"):
+            self.attempts_label.config(text=f"Attempts left: {self.attempts}")
+        if hasattr(self, "score_label"):
+            self.score_label.config(text=f"Score: {self.score}")
+
+    def check_guess(self):
+        try:
+            guess = int(self.entry.get())
+        except ValueError:
+            self.result.config(text="Enter a valid number!")
+            return
+
+        self.attempts -= 1
+
+        if guess == self.number:
+            self.result.config(text="🎉 Correct! You win!")
+            self.score += 1
+            self.update_labels()
+            return
+
+        elif guess < self.number:
+            self.result.config(text="Too low!")
+        else:
+            self.result.config(text="Too high!")
+
+        if self.attempts == 0:
+            self.result.config(text=f"Game Over! Number was {self.number}")
+
+        self.update_labels()
+
+
+# Run app
+root = tk.Tk()
+game = GuessGame(root)
+root.mainloop()
